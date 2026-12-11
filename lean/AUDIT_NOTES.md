@@ -1,14 +1,14 @@
-# Audit Notes — Orthogonal Period Lattices (`v1.05`)
+# Scope of the matrix bound in v1.05
 
-## Scope and Trust Boundary
+The comparison isolates the algebraic deduction from (5.4) to (5.5).
+The input includes a nonzero rational solution spanning the full solution
+space, a positive rational multiplier and a specified nonzero entry of Q.
+No assumption of nonsingularity is needed for the two numerical bounds.
 
-- **Unconditional release branch:** All `16` zero-sorry proof modules (`PeriodLattice.lean`, `14` submodules under `PeriodLattice/`, and `RegistrySolution.lean`) are 100% unconditional and depend strictly on Mathlib (`v4.35.0`) and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
-- **Frozen standalone challenge:** `RegistryChallenge.lean` (`108` lines) and `comparator.json` (`8` targets, `"definition_names": []`) are pinned by `FROZEN_STATEMENTS_SHA256SUMS`. The `8` `sorry` placeholders in `RegistryChallenge.lean` are deliberate Comparator statement-side placeholders; zero `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, or `extern` appear in any proof module.
-- **Axiom coverage:** `PrintAxioms.lean` audits all `29` public declarations (the `8` compared Comparator targets plus `21` supporting unconditional theorems), matching `CLAIM_MAP.tsv` `29/29`.
-- **Conditional global theorems excluded:** Global **Theorems 1.1–1.3** (which depend on **Theorem 2.1** in the manuscript), **Propositions 2.2–2.5**, **Lemma 3.2**, **Lemma 3.3** compact-factor stripping and Cramér endomorphism bounds, **Lemmas 5.1–5.3**, and geometric Torelli realizations are outside this unconditional certificate and recorded as `not_formalized` in `CLAIM_MAP.tsv`.
+The proof uses the signed entry of Q in the rescaling step. Its absolute
+value controls the matrix entries and its square controls the multiplier.
+The paper uses the absolute value for the scaling itself.
 
-## Verification Commands
-
-1. `bash scripts/check.sh` — verifies `FROZEN_STATEMENTS_SHA256SUMS`, zero forbidden keywords across proof modules, exact `sorry` count `8` in `RegistryChallenge.lean`, full `lake build`, and all `29/29` named axiom reports strictly within `[propext, Classical.choice, Quot.sound]`.
-2. `lake comparator --config=comparator.json` — compares all `8` targets between `RegistryChallenge` and `RegistrySolution` with exact definition matching (`"definition_names": []`).
-3. `bash scripts/kernel_replay.sh` — runs whole-library `leanchecker` `.olean` replay and multi-checker export replay on `PeriodLattice`.
+The [proof guide](WHAT_TO_READ.md) explains the construction and its limits.
+The [claim map](CLAIM_MAP.tsv) lists the remaining library results and
+separates them from the geometric claims outside the proofs.
