@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "PeriodLattice.orthogonal_bracket",
+    "PeriodLattice.small_lie_lattice",
+    "PeriodLattice.geometric_lattices",
+    "PeriodLattice.discriminant_count",
+    "PeriodLattice.fg_degree_transfer",
+    "PeriodLattice.orthogonal_discriminant",
+    "PeriodLattice.bounded_kernel_vector",
+    "PeriodLattice.integral_multiplier"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

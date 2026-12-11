@@ -1,0 +1,276 @@
+version: v0.4
+project:
+  name: >-
+    Orthogonal Period Lie Lattices, Discriminant Bounds, and Similitude Reconstruction for
+    K3 Surfaces, Hyperkahler Manifolds, and Cubic Fourfolds
+  description: >-
+    A 100% unconditional Lean 4.35.0 formalization of 29 theorems across 16 zero-sorry proof
+    modules (lean/PeriodLattice.lean, 14 submodules under lean/PeriodLattice/, and
+    lean/RegistrySolution.lean; 18 .lean files total) from "Effective Unlikely Intersections for
+    K3 Surfaces, Hyperkahler Manifolds, and Cubic Fourfolds" (Dave Goel, v1.05, 29 pp.). The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 108 lines, 8
+    deliberate statement-side sorry placeholders) compares eight 100% unconditional theorems with
+    exact definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound): (1) PeriodLattice.orthogonal_bracket (Lemma 3.1(1), eqs. (3.1)-(3.2): four-term
+    integral commutator identity and ordered-pair expansion for every symmetric integer Gram
+    matrix Q); (2) PeriodLattice.small_lie_lattice (Lemma 3.1(1), eq. (3.3): indexing cardinality
+    r.choose 2, alternation, adjoint Jacobi identity, and entrywise sharp structure-constant bound
+    <= normQ Q); (3) PeriodLattice.geometric_lattices (Lemma 3.1(1), eq. (1.1): symmetry, attained
+    bounds 2d and 2, and smallness parameters max(210, 2d) and 231 for the polarized K3 and cubic
+    fourfold lattices); (4) PeriodLattice.discriminant_count (Lemma 3.1(4): exact order
+    2^(omega(d)) <= d of the polarized discriminant-form group modulo 4d);
+    (5) PeriodLattice.fg_degree_transfer (Proposition 2.6: multiplicativity of bounded residual
+    transcendence-basis field degree in finite towers and polynomial root adjunction);
+    (6) PeriodLattice.orthogonal_discriminant (Lemma 3.3, eq. (3.8): complementary determinant
+    divisibility |det Y| | |det A| and bound |det(U^T Q U)| <= |det Q| * |det A|);
+    (7) PeriodLattice.bounded_kernel_vector (Proof of Theorem 1.3(2c), eqs. (5.4)-(5.5): nonzero
+    integral null vector with Euclidean Hadamard bound (sqrt(n)*B)^n from a nonzero maximal minor);
+    and (8) PeriodLattice.integral_multiplier (Theorem 1.3(2c), eq. (5.5): clearing a nonzero Gram
+    entry of a positive rational similitude gives a positive integer multiplier <= r^2 * (normQ Q)^2
+    * G^2). Twenty-one supporting unconditional theorems prove integral generator independence,
+    exterior-square isometry action, exact model determinants (-2d and 3), isotropic period-line
+    rotation, full-rank kernel-line extraction, simultaneous intertwiners, bounded similitudes,
+    and signed defect-drop optimal covers. Global Theorems 1.1-1.3 (conditional in the paper on
+    Theorem 2.1), Propositions 2.2-2.5, Lemma 3.2 (Zarhin classification), Lemma 3.3 compact-factor
+    stripping and Cramer endomorphism bounds, Lemmas 5.1-5.3, and geometric Torelli realizations
+    are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AG
+  - math.NT
+  msc2020:
+  - 14J28
+  - 11G18
+  - 14C30
+  - 14J42
+  - 14G35
+sources:
+- title: "Effective Unlikely Intersections for K3 Surfaces, Hyperkahler Manifolds, and Cubic Fourfolds"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25084476
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25084476
+  relationship: formalizes
+- title: "Uniform Manin-Mumford in All Dimensions, Higher-Dimensional Bogomolov-Fu-Tschinkel, and Abel's (1826) Pell Problem Are Effective"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24991880
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24991880
+  relationship: background
+- title: "An effective Andre-Oort theorem for Shimura varieties"
+  authors:
+  - M. Jaswal
+  id: 10.5281/zenodo.24136437
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24136437
+  relationship: background
+- title: "On the Shafarevich and Tate conjectures for hyperkahler varieties"
+  authors:
+  - Yves Andre
+  id: 10.1007/BF01444219
+  type: paper
+  location: https://doi.org/10.1007/BF01444219
+  relationship: background
+- title: "Compactification of arithmetic quotients of bounded symmetric domains"
+  authors:
+  - Walter L. Baily, Jr.
+  - Armand Borel
+  id: 10.2307/1970457
+  type: paper
+  location: https://doi.org/10.2307/1970457
+  relationship: background
+- title: "On the distribution of the Hodge locus"
+  authors:
+  - Gregorio Baldi
+  - Bruno Klingler
+  - Emmanuel Ullmo
+  id: 10.1007/s00222-023-01226-0
+  type: paper
+  location: https://doi.org/10.1007/s00222-023-01226-0
+  relationship: background
+- title: "Special cubic fourfolds"
+  authors:
+  - Brendan Hassett
+  id: 10.1023/A:1001706324425
+  type: paper
+  location: https://doi.org/10.1023/A:1001706324425
+  relationship: background
+- title: "The moduli space of cubic fourfolds via the period map"
+  authors:
+  - Radu Laza
+  id: 10.4007/annals.2010.172.673
+  type: paper
+  location: https://doi.org/10.4007/annals.2010.172.673
+  relationship: background
+- title: "The period map for cubic fourfolds"
+  authors:
+  - Eduard Looijenga
+  id: 10.1007/s00222-009-0178-6
+  type: paper
+  location: https://doi.org/10.1007/s00222-009-0178-6
+  relationship: background
+- title: "Mapping class group and a global Torelli theorem for hyperkahler manifolds"
+  authors:
+  - Misha Verbitsky
+  id: 10.1215/00127094-2382680
+  type: paper
+  location: https://doi.org/10.1215/00127094-2382680
+  relationship: background
+- title: "Theoreme de Torelli pour les cubiques de P^5"
+  authors:
+  - Claire Voisin
+  id: 10.1007/BF01389270
+  type: paper
+  location: https://doi.org/10.1007/BF01389270
+  relationship: background
+- title: "Hodge groups of K3 surfaces"
+  authors:
+  - Yuri G. Zarhin
+  id: 10.1515/crll.1983.341.193
+  type: paper
+  location: https://doi.org/10.1515/crll.1983.341.193
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares eight 100% unconditional theorems in lean/RegistryChallenge.lean (108 lines, 8
+    deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    PeriodLattice.orthogonal_bracket (Lemma 3.1(1), eqs. (3.1)-(3.2)),
+    PeriodLattice.small_lie_lattice (Lemma 3.1(1), eq. (3.3)),
+    PeriodLattice.geometric_lattices (Lemma 3.1(1), eq. (1.1)),
+    PeriodLattice.discriminant_count (Lemma 3.1(4)),
+    PeriodLattice.fg_degree_transfer (Proposition 2.6),
+    PeriodLattice.orthogonal_discriminant (Lemma 3.3, eq. (3.8)),
+    PeriodLattice.bounded_kernel_vector (Proof of Theorem 1.3(2c), eqs. (5.4)-(5.5)), and
+    PeriodLattice.integral_multiplier (Theorem 1.3(2c), eq. (5.5)), supported by 21 additional
+    unconditional theorems across 16 zero-sorry proof modules (29/29 audited in PrintAxioms.lean;
+    zero external hypotheses, zero sorry in proof modules, zero custom Lean axioms, zero
+    native_decide). Does NOT formalize global Theorems 1.1-1.3 (conditional in the paper on
+    Theorem 2.1), Propositions 2.2-2.5, Lemma 3.2, Lemma 3.3 compact-factor stripping and Cramer
+    endomorphism bounds, Lemmas 5.1-5.3, or geometric Torelli realizations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/PeriodLattice/) and standalone challenge and solution statements; a Google
+      Gemini coordinating session integrated the pure Apache-2.0 unconditional release branch,
+      claim map, audit scripts, and metadata; and an independent verifier session (separate run,
+      zero code authored) audited statements against the frozen v1.05 manuscript and independently
+      verifies the cold build, kernel axiom reports, kernel replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Strictly unconditional partial scope: global Theorems 1.1-1.3 (conditional in the paper
+    on Theorem 2.1), Propositions 2.2-2.5, Lemma 3.2 (Noether-Lefschetz / Zarhin classification),
+    Lemma 3.3 compact-factor stripping and polynomial endomorphism discriminant bounds, Lemmas
+    5.1-5.3 (Segre models, horizontal slices, Hecke reconstruction), and geometric Torelli
+    realizations of K3 surfaces, hyperkahler manifolds, and cubic fourfolds are NOT formalized in
+    Lean.
+    (2) Concrete integral lattice models: PeriodLattice.geometric_lattices encodes the polarized
+    K3 lattice (rank 21, signature (2, 19)) and cubic fourfold lattice (rank 22, signature (2, 20))
+    explicitly as block-diagonal integer Gram matrices (two hyperbolic planes, two copies of -E_8,
+    and <-2d> or -A_2) matching equation (1.1), proving symmetry, attained structure-constant bounds
+    2d and 2, and smallness parameters max(210, 2d) and 231 unconditionally.
+    (3) Matrix Hadamard and multiplier bounds: PeriodLattice.bounded_kernel_vector proves the
+    cofactor null-vector bound (sqrt(n)*B)^n for any n x (n+1) integer matrix with a nonzero
+    maximal minor, and PeriodLattice.integral_multiplier clears a single nonzero Gram entry Q i j
+    to produce an explicit positive integer similitude multiplier bounded by r^2 * (normQ Q)^2 * G^2.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze static audit passed on Lean 4.35.0; independent cold verification, multi-kernel
+    comparator, and whole-library kernel replay receipts to be recorded after freeze verification.
+alignment:
+  namespace: PeriodLattice
+  statements:
+  - source: >-
+      Lemma 3.1(1), equations (3.1)-(3.2): four-term integral commutator identity and strictly
+      ordered-pair expansion of [X_{ab}, X_{cd}] for every symmetric integer Gram matrix Q.
+    lean: PeriodLattice.orthogonal_bracket
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem for arbitrary symmetric Q : Matrix (Fin r) (Fin r) Int,
+      including singular Gram matrices; proved in PeriodLattice.Bracket.
+  - source: >-
+      Lemma 3.1(1), equation (3.3): indexing-set dimension r.choose 2, alternation, adjoint-matrix
+      Jacobi identity, and entrywise sharp structure-constant bound |(str Q i j k)| <= normQ Q.
+    lean: PeriodLattice.small_lie_lattice
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem on Pair r; proved in PeriodLattice.Bracket and
+      PeriodLattice.Reconstruction.
+  - source: >-
+      Lemma 3.1(1), equation (1.1): explicit polarized K3 (rank 21, d > 0) and cubic fourfold
+      (rank 22) Gram matrices are symmetric with attained structure-constant maxima 2d and 2 and
+      exact smallness parameters max(210, 2d) and 231.
+    lean: PeriodLattice.geometric_lattices
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; exact model determinants (-2d and 3) and independent
+      integral bases proved in PeriodLattice.Models.
+  - source: >-
+      Lemma 3.1(4): the polarized discriminant-form group representatives u in [0, 2d) satisfying
+      u^2 = 1 (mod 4d) number 2^(omega(d)) <= d for every positive integer d (including powers of
+      2 and d = 1).
+    lean: PeriodLattice.discriminant_count
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in PeriodLattice.Discriminant.
+  - source: >-
+      Proposition 2.6: bounded residual transcendence-basis field degree fgDegree is multiplicative
+      in finite field towers and increases by at most p.natDegree upon adjoining a root of a nonzero
+      rational polynomial p.
+    lean: PeriodLattice.fg_degree_transfer
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem on IntermediateField Q C; proved in PeriodLattice.Degree.
+  - source: >-
+      Lemma 3.3, equation (3.8): in a primitive block presentation with the full integral orthogonal
+      complement, |det Y| divides |det A| and |det(U^T Q U)| <= |det Q| * |det A|.
+    lean: PeriodLattice.orthogonal_discriminant
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem via Schur complement and lattice index; proved in
+      PeriodLattice.Complement.
+  - source: >-
+      Proof of Theorem 1.3(2c), equations (5.4)-(5.5): an n x (n+1) integer matrix with entries
+      bounded by B and a nonzero maximal minor admits a nonzero integral null vector w satisfying
+      |w_j| <= (sqrt(n) * B)^n.
+    lean: PeriodLattice.bounded_kernel_vector
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem via signed cofactors and Euclidean Hadamard inequality;
+      full-rank kernel-line extraction and intertwiner specialization proved in
+      PeriodLattice.KernelLine and PeriodLattice.Intertwiners.
+  - source: >-
+      Theorem 1.3(2c), equation (5.5): clearing a nonzero Gram entry Q i j of a positive rational
+      similitude g^T Q g = lam * Q produces an integral similitude with positive integer multiplier
+      m = (Q i j)^2 * lam <= r^2 * (normQ Q)^2 * G^2.
+    lean: PeriodLattice.integral_multiplier
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; full simultaneous-intertwiner line similitude bound
+      proved in PeriodLattice.Similitude.
