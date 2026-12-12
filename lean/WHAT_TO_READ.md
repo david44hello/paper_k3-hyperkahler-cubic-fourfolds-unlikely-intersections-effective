@@ -24,8 +24,9 @@ G = tv is integral and there is a positive integer m satisfying
 
 The paper supplies the line and the positive multiplier using geometric
 arguments and takes B from the bound rMω₁ before (5.4). Lean takes the
-line, multiplier and entry bound as hypotheses. The construction proves
-the polynomial bounds on G and m. It does not reconstruct a Hodge orbit.
+line, multiplier and entry bound as hypotheses. The bounds on the
+entries of G and on m are polynomial in B and M at fixed r. The proof does
+not reconstruct a Hodge orbit.
 
 ## Following the proof
 
@@ -57,3 +58,22 @@ With Comparator installed, run `lake comparator --config=comparator.json`.
 The statement file has a single deliberate placeholder. The standalone
 solution reproduces the argument using Mathlib and the three standard
 axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+The clean build with Lean 4.35.0 passed with warnings and zero errors.
+Separate axiom checks covered the 29 library results and six standalone
+theorems. Comparator accepted the single selected theorem in standard,
+external NanoDa 0.4.32 and paranoid modes.
+
+Lean replayed 14 library modules and the standalone solution separately.
+The parent library module contains no declarations. The library export
+covered all 57 requested constants and contained 34,715 records including
+dependencies. Its SHA-256 is
+`fa3c17ef6af92ddfa7f545f5b5eb00925f3ef8cc722e8d0be8218f18f16620ff`.
+
+All seven export checker runs passed. Lean accepted the export in default
+and paranoid modes. lean4lean checked 34,712 declarations. In verified
+mode, con-leche and con-ron each accepted 34,715. Bundled NanoDa and
+standalone NanoDa 0.4.32 each checked 36,373 declarations with no
+typechecking errors and one diagnostic while printing axioms. These
+two runs use the same implementation. The counts follow each tool's
+convention.

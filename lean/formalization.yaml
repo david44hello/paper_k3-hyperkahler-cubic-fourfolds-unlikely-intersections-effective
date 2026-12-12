@@ -148,8 +148,12 @@ review:
   reviewers:
   - OpenAI Codex
   notes: >-
-    The standalone statement and definitions were compared with the library and the v1.05 paper.
-    Independent verification of the revised solution is pending.
+    A separate session checked the statement against the paper and the library. The build
+    passed, and the 29 library and six standalone theorem reports used only standard axioms.
+    Comparator accepted bounded_similitude in standard, external NanoDa 0.4.32 and paranoid
+    modes. All seven library export checker runs passed, including Lean default and paranoid
+    modes, lean4lean, con-leche, con-ron, bundled NanoDa and standalone NanoDa 0.4.32.
+    Both NanoDa runs use one implementation.
 alignment:
   namespace: PeriodLattice
   statements:
